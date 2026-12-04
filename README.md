@@ -7,13 +7,13 @@ Das Projekt erzeugt formatierte Excel-Beschriftungen aus `.xlsx`-, `.xlsm`- oder
 Die Masterdatei liegt unter:
 
 ```text
-templates/Beschriftung SmartStruxure ERR.xlsx
+templates/SmartStruxure Master.xlsx
 ```
 
 Der vollständige Analysebericht lässt sich jederzeit neu erzeugen:
 
 ```bash
-python inspect_template.py "templates/Beschriftung SmartStruxure ERR.xlsx" --json template_analysis.json
+python inspect_template.py "templates/SmartStruxure Master.xlsx" --json template_analysis.json
 ```
 
 Das Blatt `ASP-301-1` enthält 33 visuelle Bereiche. Die eigentlichen wiederkehrenden Modulbeschriftungen beginnen ab Zeile 27. Die Referenz verwendet drei Geometrien:
@@ -108,7 +108,7 @@ Danach die virtuelle Umgebung gegebenenfalls neu erstellen. Auf dem während der
 ```bash
 source .venv/bin/activate
 python cli.py example_input.xlsx linux_test.xlsx \
-  --template "templates/Beschriftung SmartStruxure ERR.xlsx"
+  --template "templates/SmartStruxure Master.xlsx"
 ```
 
 Anschließend `linux_test.xlsx` mit LibreOffice Calc oder Microsoft Excel öffnen. Eine bereits vorhandene Ausgabedatei wird absichtlich nicht überschrieben. Vor einem erneuten Test entweder einen neuen Namen verwenden oder die alte Testdatei bewusst entfernen.
@@ -218,7 +218,15 @@ Die EXE liegt danach unter:
 dist/SmartStruxure_Beschriftungsgenerator.exe
 ```
 
-Die Spec-Datei bündelt `template_config.json` und – sofern vorhanden – die Mastervorlage. Für später leicht editierbare Konfigurationen kann `template_config.json` zusätzlich neben die EXE gelegt werden; diese externe Datei hat Vorrang. Dasselbe gilt für `templates/Beschriftung SmartStruxure ERR.xlsx` relativ zum EXE-Ordner.
+Die Spec-Datei bündelt `template_config.json` und – sofern vorhanden – die Mastervorlage. Für später leicht editierbare Konfigurationen kann `template_config.json` zusätzlich neben die EXE gelegt werden; diese externe Datei hat Vorrang. Dasselbe gilt für `templates/SmartStruxure Master.xlsx` relativ zum EXE-Ordner.
+
+`SmartStruxure Master.xlsx` ist eine abgeleitete Arbeitsvorlage. Die ursprüngliche Referenzdatei bleibt unverändert. Falls die Arbeitsvorlage nach einer Änderung der Referenz oder der Beispieldatei neu erzeugt werden soll:
+
+```bash
+python build_enhanced_template.py "exampleTable/Beschriftung SmartStruxure Extraktion und Sole.xlsx"
+```
+
+Die angegebene Beispieldatei wird nicht veröffentlicht oder in die EXE eingebunden.
 
 Alternativ erzeugt der enthaltene GitHub-Actions-Workflow auf einem Windows-Runner automatisch die `.exe`. Wine-basierte Cross-Builds sind möglich, aber deutlich fehleranfälliger und für dieses Projekt nicht empfohlen.
 

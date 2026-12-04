@@ -12,6 +12,7 @@ dist/
 logs/*.log
 template_analysis.json
 mapping_profiles.json
+exampleTable/
 .~lock.*#
 __pycache__/
 .pytest_cache/

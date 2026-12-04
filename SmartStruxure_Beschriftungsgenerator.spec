@@ -4,7 +4,7 @@ from PyInstaller.utils.hooks import collect_data_files
 
 project = Path(SPECPATH)
 datas = [(str(project / "template_config.json"), "."), *collect_data_files("tkinterdnd2")]
-template = project / "templates" / "Beschriftung SmartStruxure ERR.xlsx"
+template = project / "templates" / "SmartStruxure Master.xlsx"
 if template.exists():
     datas.append((str(template), "templates"))
 

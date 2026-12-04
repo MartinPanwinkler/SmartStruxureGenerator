@@ -9,6 +9,7 @@ from typing import Any
 
 
 APP_NAME = "SmartStruxure Beschriftungsgenerator"
+APP_VERSION = "0.1.1"
 ROOT_DIR = Path(__file__).resolve().parent
 GROUP_BY = ["asp", "module", "module_type"]
 BOX_ROW_SPACING = 2
@@ -40,7 +41,7 @@ def editable_resource(relative: str | Path) -> Path:
     return external if external.exists() else resource_path(relative)
 
 
-DEFAULT_TEMPLATE = editable_resource(Path("templates") / "Beschriftung SmartStruxure ERR.xlsx")
+DEFAULT_TEMPLATE = editable_resource(Path("templates") / "SmartStruxure Master.xlsx")
 DEFAULT_CONFIG = editable_resource("template_config.json")
 
 

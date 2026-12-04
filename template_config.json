@@ -37,7 +37,7 @@
     "DO-FC-8": "io_8",
     "AO": "io_8",
     "DO-FA-12": "io_12",
-    "UI-8.AO-V-4": "io_12",
+    "UI-8.AO-V-4": "io_ui8_aov4",
     "DO": "io_12"
   },
   "templates": {
@@ -91,6 +91,32 @@
         {"channel": "I95", "description": "J95"},
         {"channel": "I96", "description": "J96"},
         {"channel": "I97", "description": "J97"}
+      ]
+    },
+    "io_ui8_aov4": {
+      "sheet": "ASP-301-1",
+      "range": "B310:M318",
+      "header_cells": {
+        "module_header": ["F310", "M310"]
+      },
+      "header_formats": {
+        "module_header": "{module}"
+      },
+      "preserve_template_fields": ["channel"],
+      "max_channels": 12,
+      "data_slots": [
+        {"channel": "B311", "description": "C311"},
+        {"channel": "B312", "description": "C312"},
+        {"channel": "B313", "description": "C313"},
+        {"channel": "B314", "description": "C314"},
+        {"channel": "B315", "description": "C315"},
+        {"channel": "B316", "description": "C316"},
+        {"channel": "B317", "description": "C317"},
+        {"channel": "B318", "description": "C318"},
+        {"channel": "I311", "description": "J311"},
+        {"channel": "I313", "description": "J313"},
+        {"channel": "I315", "description": "J315"},
+        {"channel": "I317", "description": "J317"}
       ]
     },
     "io_12": {

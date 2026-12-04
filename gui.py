@@ -18,7 +18,7 @@ except ImportError:  # GUI bleibt auch ohne optionale Drag-and-drop-Bibliothek s
     DND_FILES = None
     TkinterDnD = None
 
-from config import APP_DATA_DIR, APP_NAME, DEFAULT_CONFIG, DEFAULT_TEMPLATE, load_json_config
+from config import APP_DATA_DIR, APP_NAME, APP_VERSION, DEFAULT_CONFIG, DEFAULT_TEMPLATE, load_json_config
 from excel_reader import list_sheets, load_source_file
 from generator import generate_multi_sheet_workbook
 from mapping import detect_columns, normalize_data
@@ -165,7 +165,7 @@ class SmartStruxureApp(ttk.Frame):
 
     def _build(self) -> None:
         self.pack(fill="both", expand=True)
-        self.master.title(APP_NAME)
+        self.master.title(f"{APP_NAME} v{APP_VERSION}")
         self.master.geometry("980x720")
         self.master.minsize(800, 520)
         for row, (label, variable, command, button) in enumerate([
