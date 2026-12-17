@@ -9,7 +9,7 @@ from typing import Any
 
 
 APP_NAME = "SmartStruxure Beschriftungsgenerator"
-APP_VERSION = "0.1.1"
+APP_VERSION = "0.1.2"
 ROOT_DIR = Path(__file__).resolve().parent
 GROUP_BY = ["asp", "module", "module_type"]
 BOX_ROW_SPACING = 2
